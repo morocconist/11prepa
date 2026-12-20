@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="تقني الدرجة الأولى" />
+  <title>المؤطر الذكي - مباراة تقني من الدرجة الأولى 2027</title>
+  <link id="dynamic-manifest" rel="manifest" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary-light: #134e4a;
+      --success-bg: #14532d;
+      --danger-bg: #7f1d1d;
+      --warning-bg: #78350f;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; padding-bottom: 84px; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 18px 20px; position: sticky; top: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.15rem; font-weight: 700; }
+    header p { font-size: 0.78rem; opacity: 0.9; }
+    .icon-btn {
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .stat-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat-box .num { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.75rem; color: var(--muted); }
+    .progress-wrap { background: var(--border); height: 10px; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.35s ease; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent; color: var(--primary); border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+    .install-banner {
+      background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff;
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .install-banner p { font-size: 0.84rem; opacity: 0.95; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      font-size: 0.74rem; font-weight: 600; background: var(--primary-light); color: var(--primary);
+    }
+    .phase-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    }
+    .phase-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); margin-top: 3px; cursor: pointer; }
+    .phase-item.done { opacity: 0.72; text-decoration: line-through; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.86rem; color: var(--muted); }
+    .timer { font-weight: 700; color: var(--warning); background: var(--warning-bg); padding: 4px 10px; border-radius: 99px; }
+    .question-text { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .option {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .option:hover { border-color: var(--primary); background: var(--bg); }
+    .option.correct { border-color: var(--success); background: var(--success-bg); font-weight: 600; }
+    .option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .option-letter {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .explanation {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem;
+      background: var(--primary-light); color: var(--text); border-right: 4px solid var(--primary);
+      display: none;
+    }
+    .flashcard {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px;
+      background: var(--bg);
+    }
+    .flashcard h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 4px; }
+    .flashcard p { font-size: 0.88rem; }
+    .nav-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 0.72rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+    }
+    .nav-item .ico { font-size: 1.2rem; }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .hidden { display: none !important; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.82rem; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>المؤطر الذكي — تقني من الدرجة الأولى</h1>
+      <p>برنامج التحضير الشامل (QCM) • نهاية 2027</p>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="تبديل الوضع الليلي">🌙</button>
+  </header>
+
+  <main>
+    <div id="installBanner" class="install-banner hidden">
+      <div>
+        <strong>📲 ثبّت التطبيق على هاتفك</strong>
+        <p>للوصول السريع والعمل بدون أنترنت كأي تطبيق.</p>
+      </div>
+      <button class="btn btn-sm" style="background:#fff;color:#0f766e;" id="installBtn">تثبيت الآن</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="tab-home" class="tab-view active">
+      <div class="card">
+        <h2>📊 لوحة التقدم العام</h2>
+        <div class="progress-wrap"><div class="progress-bar" id="overallProgressBar"></div></div>
+        <p style="font-size:0.84rem;color:var(--muted);" id="overallProgressText">0% من البرنامج مكتمل</p>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" id="statScore">0%</div><div class="lbl">متوسط QCM</div></div>
+          <div class="stat-box"><div class="num" id="statAnswered">0</div><div class="lbl">أسئلة مُجاب عنها</div></div>
+          <div class="stat-box"><div class="num" id="statTasks">0/12</div><div class="lbl">محاور منجزة</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 ابدأ التدريب السريع</h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
+          تدرب على 25 سؤالاً متعدد الاختيارات تحاكي امتحانات الكفاءة المهنية الأخيرة بوزارة الداخلية، مع تصحيح فوري وشرح قانوني.
+        </p>
+        <div class="row-actions">
+          <button class="btn" onclick="switchTab('quiz')">بدء اختبار QCM</button>
+          <button class="btn btn-outline" onclick="switchTab('plan')">استعراض البرنامج</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💡 نصيحة اليوم للمراجعة</h2>
+        <p style="font-size:0.9rem;">
+          في امتحانات السلم 11 الأخيرة، ركّز على التمييز الدقيق بين اختصاصات <strong>اللامركزية الترابية</strong> (القوانين التنظيمية 111.14، 112.14، 113.14) و<strong>عدم التركيز الإداري</strong> (الميثاق الوطني لللاتمركز 2.17.618)، بالإضافة إلى مستجدات <strong>مرسوم الصفقات العمومية 2.22.431</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="tab-plan" class="tab-view">
+      <div class="card">
+        <h2>📅 البرنامج الزمني (2027)</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">اضغط على كل محور لوضع علامة الإنجاز وحفظ تقدمك تلقائياً.</p>
+        <div id="planList"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" class="tab-view">
+      <div class="card">
+        <div class="filter-row" id="categoryFilters"></div>
+        <div class="quiz-meta">
+          <span id="qCounter">سؤال 1 من 25</span>
+          <span class="timer" id="quizTimer">⏱ 00:00</span>
+        </div>
+        <div class="question-text" id="questionText">...</div>
+        <div id="optionsContainer"></div>
+        <div class="explanation" id="explanationBox"></div>
+        <div class="row-actions" style="justify-content:space-between;margin-top:16px;">
+          <button class="btn btn-outline btn-sm" id="prevBtn">السابق</button>
+          <button class="btn btn-sm" id="resetQuizBtn" style="background:var(--muted);">إعادة الاختبار</button>
+          <button class="btn btn-sm" id="nextBtn">التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="tab-summary" class="tab-view">
+      <div class="card">
+        <h2>📚 بطاقات المراجعة السريعة</h2>
+        <div id="flashcardsList"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab-view">
+      <div class="card">
+        <h2>📲 ملفات الاستضافة وتثبيت PWA</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
+          لتفعيل التثبيت المباشر والعمل الكامل بدون أنترنت، ارفع ملف <code>index.html</code> بجانب الملفين التاليين على GitHub Pages:
+        </p>
+        <div class="row-actions">
+          <button class="btn btn-sm" id="dlManifestBtn">تحميل manifest.json</button>
+          <button class="btn btn-outline btn-sm" id="dlSwBtn">تحميل sw.js</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🗑️ إدارة البيانات</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">يمكنك مسح سجل الإجابات والتقدم والبدء من جديد.</p>
+        <button class="btn btn-sm" style="background:var(--danger);" id="clearDataBtn">مسح كل التقدم</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar">
+    <button class="nav-item active" data-tab="home"><span class="ico">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item" data-tab="plan"><span class="ico">📅</span><span>البرنامج</span></button>
+    <button class="nav-item" data-tab="quiz"><span class="ico">❓</span><span>QCM</span></button>
+    <button class="nav-item" data-tab="summary"><span class="ico">📚</span><span>ملخصات</span></button>
+    <button class="nav-item" data-tab="settings"><span class="ico">⚙️</span><span>الإعدادات</span></button>
+  </nav>
+
+  <script>
+    const PLAN_ITEMS = [
+      { id: 1, phase: "المرحلة 1 (يناير - مارس)", title: "الدستور المغربي 2011 (الحقوق، الجماعات الترابية، الحكامة)" },
+      { id: 2, phase: "المرحلة 1 (يناير - مارس)", title: "الميثاق الوطني لللاتمركز الإداري (مرسوم 2.17.618)" },
+      { id: 3, phase: "المرحلة 1 (يناير - مارس)", title: "القوانين التنظيمية: الجهات 111.14، العمالات 112.14، الجماعات 113.14" },
+      { id: 4, phase: "المرحلة 1 (يناير - مارس)", title: "النظام الأساسي العام للوظيفة العمومية وتبسيط المساطر 55.19" },
+      { id: 5, phase: "المرحلة 2 (أبريل - يونيو)", title: "النظام الأساسي لهيئة التقنيين (مرسوم 2.05.72)" },
+      { id: 6, phase: "المرحلة 2 (أبريل - يونيو)", title: "مرسوم الصفقات العمومية الجديد 2.22.431" },
+      { id: 7, phase: "المرحلة 2 (أبريل - يونيو)", title: "قانون الحالة المدنية الجديد 36.21 والرقمنة الإدارية" },
+      { id: 8, phase: "المرحلة 2 (أبريل - يونيو)", title: "المعلوميات المكتبية (Excel, Word, الأنظمة الرقمية)" },
+      { id: 9, phase: "المرحلة 3 (يوليوز - شتنبر)", title: "التدرب على سلاسل QCM في التنظيم الترابي والمالية" },
+      { id: 10, phase: "المرحلة 3 (يوليوز - شتنبر)", title: "منهجية الموضوع المقالي ودراسة الحالة الإدارية" },
+      { id: 11, phase: "المرحلة 4 (أكتوبر - دجنبر)", title: "حل نماذج امتحانات الكفاءة المهنية 2020-2026" },
+      { id: 12, phase: "المرحلة 4 (أكتوبر - دجنبر)", title: "الاستعداد للاختبار الشفوي وتقديم المسار المهني" }
+    ];
+
+    const QUESTIONS = [
+      { cat: "الصفقات", q: "في أي سنة دخل المرسوم الجديد للصفقات العمومية رقم 2.22.431 حيز التنفيذ؟", opts: ["فاتح يناير 2023", "فاتح شتنبر 2023", "فاتح يناير 2024", "8 مارس 2023"], ans: 1, exp: "دخل المرسوم رقم 2.22.431 حيز التنفيذ ابتداءً من فاتح شتنبر 2023." },
+      { cat: "التنظيم الترابي", q: "ما هو القانون التنظيمي المتعلق بالعمالات والأقاليم؟", opts: ["111.14", "112.14", "113.14", "114.14"], ans: 1, exp: "111.14 يخص الجهات، 112.14 يخص العمالات والأقاليم، و113.14 يخص الجماعات." },
+      { cat: "المساطر", q: "وفق القانون 55.19، ما هو الأجل الأقصى لمعالجة طلبات المرتفقين (ما لم ينص نص خاص على خلاف ذلك)؟", opts: ["30 يوماً", "45 يوماً", "60 يوماً", "15 يوماً"], ans: 2, exp: "حدد القانون 55.19 الأجل الأقصى في 60 يوماً كقاعدة عامة." },
+      { cat: "التنظيم الترابي", q: "بموجب الميثاق الوطني لللاتمركز الإداري (2.17.618)، من يرأس اللجنة الجهوية للتنسيق؟", opts: ["رئيس مجلس الجهة", "والي الجهة", "الكاتب العام للولاية", "المدير الجهوي للمالية"], ans: 1, exp: "يتولى والي الجهة رئاسة اللجنة الجهوية للتنسيق." },
+      { cat: "المعلوميات", q: "في Excel، أي دالة تُستعمل للبحث عن قيمة في العمود الأول وإرجاع قيمة من عمود آخر؟", opts: ["SOMME.SI", "RECHERCHEV", "NB.SI", "CONCATENER"], ans: 1, exp: "الدالة RECHERCHEV (أو VLOOKUP) مخصصة للبحث العمودي." },
+      { cat: "الدستور", q: "في أي باب من دستور 2011 ورد الحديث عن الجهات والجماعات الترابية؟", opts: ["الباب السابع", "الباب الثامن", "الباب التاسع", "الباب الثاني عشر"], ans: 2, exp: "الباب التاسع من دستور 2011 مخصص للجهات والجماعات الترابية الأخرى." },
+      { cat: "الوظيفة العمومية", q: "أي من الوضعيات التالية ليست من الوضعيات النظامية للموظف العمومي؟", opts: ["القيام بالوظيفة", "الإلحاق", "الاستيداع", "الانتقال التأديبي"], ans: 3, exp: "الوضعيات النظامية هي: القيام بالوظيفة، الإلحاق، الاستيداع، والجندية." },
+      { cat: "المساطر", q: "ما هو رقم القانون المتعلق بالحق في الحصول على المعلومات؟", opts: ["31.13", "55.19", "36.21", "09.08"], ans: 0, exp: "القانون رقم 31.13 يتعلق بالحق في الحصول على المعلومات." },
+      { cat: "التنظيم الترابي", q: "من يتولى تنفيذ مقررات مجلس الجماعة؟", opts: ["الباشا", "رئيس مجلس الجماعة", "الوالي", "الخازن الإقليمي"], ans: 1, exp: "يتولى رئيس مجلس الجماعة تنفيذ مقررات المجلس طبقاً للقانون التنظيمي 113.14." },
+      { cat: "الصفقات", q: "ما هي النسبة المخصصة في مرسوم الصفقات 2.22.431 للمقاولات الصغيرة جداً والصغرى والمتوسطة؟", opts: ["10%", "20%", "30%", "40%"], ans: 2, exp: "خصّص المرسوم الجديد نسبة 30% من المبلغ المتوقع للصفقات سنوياً لهذه المقاولات." },
+      { cat: "الحالة المدنية", q: "ما هو رقم القانون الجديد المتعلق بالحالة المدنية بالمغرب؟", opts: ["37.99", "36.21", "62.99", "113.14"], ans: 1, exp: "القانون رقم 36.21 الصادر سنة 2021 نسخ القانون القديم 37.99." },
+      { cat: "الدستور", q: "ما هو مبدأ الحكامة الجيدة المنصوص عليه في الباب الثاني عشر من الدستور؟", opts: ["ربط المسؤولية بالمحاسبة", "المركزية المفرطة", "السرية المطلقة", "الانتخاب غير المباشر"], ans: 0, exp: "الباب الثاني عشر يكرّس الحكامة الجيدة وربط المسؤولية بالمحاسبة." },
+      { cat: "الوظيفة العمومية", q: "ما هو المرسوم المنظم للنظام الأساسي الخاص بهيئة التقنيين المشتركة بين الوزارات؟", opts: ["2.05.72", "2.17.618", "2.22.431", "2.11.471"], ans: 0, exp: "المرسوم رقم 2.05.72 هو النظام الأساسي الخاص بهيئة التقنيين." },
+      { cat: "المعلوميات", q: "ما هو اختصار لوحة المفاتيح للنسخ في أنظمة Windows؟", opts: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"], ans: 1, exp: "Ctrl + C يُستخدم للنسخ." },
+      { cat: "التنظيم الترابي", q: "ما عدد جهات المملكة المغربية حسب التقسيم الجهوي الحالي؟", opts: ["10 جهات", "12 جهة", "14 جهة", "16 جهة"], ans: 1, exp: "يضم المغرب 12 جهة." },
+      { cat: "المساطر", q: "أي مبدأ يقضي باعتبار سكوت الإدارة بمثابة موافقة بعد انقضاء الأجل المحدد في بعض القرارات؟", opts: ["القانون 55.19", "القانون 31.13", "المرسوم 2.05.72", "القانون 111.14"], ans: 0, exp: "نص القانون 55.19 على مبدأ اعتبار سكوت الإدارة بمثابة موافقة بالنسبة للائحة محددة من القرارات." },
+      { cat: "الوظيفة العمومية", q: "ما مدة الرخصة الإدارية السنوية للموظف العمومي بالمغرب؟", opts: ["15 يوم عمل", "22 يوم عمل", "30 يوم عمل", "45 يوم عمل"], ans: 1, exp: "يستحق الموظف 22 يوم عمل كرخصة سنوية مؤدى عنها." },
+      { cat: "الصفقات", q: "ما هي المنصة الرسمية لإيداع وتحميل ملفات الصفقات العمومية بالمغرب؟", opts: ["marchespublics.gov.ma", "emploi-public.ma", "watiqa.ma", "sgg.gov.ma"], ans: 0, exp: "بوابة الصفقات العمومية الرسمية هي marchespublics.gov.ma." },
+      { cat: "الحالة المدنية", q: "ما هو الأجل القانوني للتصريح بالولادة داخل المغرب؟", opts: ["15 يوماً", "30 يوماً", "45 يوماً", "60 يوماً"], ans: 1, exp: "الأجل القانوني للتصريح بالولادة والوفاة داخل المغرب هو 30 يوماً." },
+      { cat: "الدستور", q: "ما هو الفصل الدستوري الذي ينص على تنظيم المرافق العمومية على أساس المساواة والإنصاف؟", opts: ["الفصل 1", "الفصل 154", "الفصل 135", "الفصل 6"], ans: 1, exp: "الفصل 154 ينص على تنظيم المرافق العمومية على أساس المساواة والإنصاف والاستمرارية." },
+      { cat: "المعلوميات", q: "في Excel، ما هي الدالة المستخدمة لحساب عدد الخلايا التي تستوفي شرطاً معيناً؟", opts: ["SOMME", "NB.SI", "MOYENNE", "MAX"], ans: 1, exp: "الدالة NB.SI (COUNTIF) تحسب عدد الخلايا المطابقة لشرط محدد." },
+      { cat: "الوظيفة العمومية", q: "ما هي أقصى عقوبة تأديبية من الدرجة الأولى دون استشارة المجلس التأديبي؟", opts: ["العزل", "التوقيف المؤقت", "الإنذار والتوبيخ", "الإحالة على التقاعد"], ans: 2, exp: "عقوبتا الإنذار والتوبيخ تصدران بقرار معلل دون استشارة المجلس التأديبي." },
+      { cat: "التنظيم الترابي", q: "ما هو المبدأ الذي يحكم العلاقة بين الدولة والجماعات الترابية؟", opts: ["الوصاية المطلقة", "التدبير الحر والتفريع", "التعيين المباشر", "المركزية التامة"], ans: 1, exp: "تقوم الجهوية المتقدمة على مبدأ التدبير الحر ومبدأ التفريع." },
+      { cat: "الصفقات", q: "أي طريقة لإبرام الصفقات تُعتبر القاعدة العامة؟", opts: ["المساطر التفاوضية", "طلب العروض", "سندات الطلب", "التكليف المباشر"], ans: 1, exp: "يُعد طلب العروض (المفتوح أو المحدود أو بالانتقاء المسبق) القاعدة العامة." },
+      { cat: "الدستور", q: "من يتولى رئاسة المجلس الأعلى للسلطة القضائية؟", opts: ["رئيس الحكومة", "الملك", "وزير العدل", "الوكيل العام للملك"], ans: 1, exp: "يرأس الملك المجلس الأعلى للسلطة القضائية." }
+    ];
+
+    const FLASHCARDS = [
+      { title: "القوانين التنظيمية للجماعات الترابية", text: "111.14: الجهات | 112.14: العمالات والأقاليم | 113.14: الجماعات." },
+      { title: "مستجدات الصفقات العمومية 2.22.431", text: "دخول حيز التنفيذ: فاتح شتنبر 2023 • تخصيص 30% للمقاولات الصغرى والمتوسطة • اعتماد الأفضلية الوطنية." },
+      { title: "القانون 55.19 لتبسيط المساطر", text: "أجل أقصى 60 يوماً للمعالجة • منع مطالبة المرتفق بأكثر من نسخة • مبدأ السكوت بمثابة موافقة." },
+      { title: "الميثاق الوطني لللاتمركز الإداري 2.17.618", text: "يرتكز على الجهة كفضاء ترابي لتنزيل السياسات العمومية برئاسة والي الجهة للجنة الجهوية للتنسيق." },
+      { title: "القانون 36.21 للحالة المدنية", text: "إحداث المنظومة الرقمية الوطنية، السجل الوطني للحالة المدنية، والمعرّف الرقمي المدني والاجتماعي." }
+    ];
+
+    const state = JSON.parse(localStorage.getItem("tech1_state") || JSON.stringify({
+      doneTasks: [], answers: {}, theme: "light"
+    }));
+    let currentCat = "الكل";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let seconds = 0;
+    let deferredPrompt = null;
+
+    function saveState() { localStorage.setItem("tech1_state", JSON.stringify(state)); }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    }
+    document.getElementById("themeToggle").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(); saveState();
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add("active");
+      updateStats();
+    }
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    function renderPlan() {
+      const box = document.getElementById("planList");
+      box.innerHTML = "";
+      PLAN_ITEMS.forEach(item => {
+        const isDone = state.doneTasks.includes(item.id);
+        const div = document.createElement("div");
+        div.className = "phase-item" + (isDone ? " done" : "");
+        div.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} />
+          <div><span class="badge">${item.phase}</span><div style="margin-top:4px;font-weight:600;font-size:0.92rem;">${item.title}</div></div>`;
+        div.onclick = (e) => {
+          if (e.target.tagName !== "INPUT") {
+            const cb = div.querySelector("input");
+            cb.checked = !cb.checked;
+          }
+          if (state.doneTasks.includes(item.id)) state.doneTasks = state.doneTasks.filter(x => x !== item.id);
+          else state.doneTasks.push(item.id);
+          saveState(); renderPlan(); updateStats();
+        };
+        box.appendChild(div);
+      });
+    }
+
+    function renderCategories() {
+      const cats = ["الكل", ...new Set(QUESTIONS.map(q => q.cat))];
+      const wrap = document.getElementById("categoryFilters");
+      wrap.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (currentCat === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCat = cat;
+          filteredQuestions = cat === "الكل" ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === cat);
+          currentIndex = 0;
+          renderCategories(); renderQuestion();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = filteredQuestions[currentIndex];
+      const realIdx = QUESTIONS.indexOf(q);
+      document.getElementById("qCounter").textContent = `سؤال ${currentIndex + 1} من ${filteredQuestions.length} (${q.cat})`;
+      document.getElementById("questionText").textContent = q.q;
+      const optsDiv = document.getElementById("optionsContainer");
+      const expBox = document.getElementById("explanationBox");
+      optsDiv.innerHTML = "";
+      const saved = state.answers[realIdx];
+      const letters = ["A", "B", "C", "D"];
+
+      q.opts.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        if (saved !== undefined) {
+          if (i === q.ans) div.classList.add("correct");
+          else if (i === saved) div.classList.add("wrong");
+        }
+        div.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+        div.onclick = () => {
+          if (state.answers[realIdx] !== undefined) return;
+          state.answers[realIdx] = i;
+          saveState(); renderQuestion(); updateStats();
+        };
+        optsDiv.appendChild(div);
+      });
+
+      if (saved !== undefined) {
+        expBox.style.display = "block";
+        expBox.innerHTML = `<strong>${saved === q.ans ? "✅ إجابة صحيحة!" : "❌ إجابة خاطئة!"}</strong> ${q.exp}`;
+      } else {
+        expBox.style.display = "none";
+      }
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === filteredQuestions.length - 1;
+    }
+
+    document.getElementById("prevBtn").onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } };
+    document.getElementById("nextBtn").onclick = () => { if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); } };
+    document.getElementById("resetQuizBtn").onclick = () => {
+      if (confirm("هل تريد إعادة تعيين إجابات الأسئلة؟")) {
+        state.answers = {}; seconds = 0; saveState(); renderQuestion(); updateStats();
+      }
+    };
+
+    function renderFlashcards() {
+      const box = document.getElementById("flashcardsList");
+      box.innerHTML = FLASHCARDS.map(c => `<div class="flashcard"><h3>${c.title}</h3><p>${c.text}</p></div>`).join("");
+    }
+
+    function updateStats() {
+      const totalTasks = PLAN_ITEMS.length;
+      const doneCount = state.doneTasks.length;
+      const answeredKeys = Object.keys(state.answers);
+      const answeredCount = answeredKeys.length;
+      const correctCount = answeredKeys.filter(k => state.answers[k] === QUESTIONS[k].ans).length;
+      const scorePct = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const overallPct = Math.round(((doneCount / totalTasks) * 0.5 + (answeredCount / QUESTIONS.length) * 0.5) * 100);
+
+      document.getElementById("statScore").textContent = scorePct + "%";
+      document.getElementById("statAnswered").textContent = `${answeredCount}/${QUESTIONS.length}`;
+      document.getElementById("statTasks").textContent = `${doneCount}/${totalTasks}`;
+      document.getElementById("overallProgressBar").style.width = overallPct + "%";
+      document.getElementById("overallProgressText").textContent = `${overallPct}% من البرنامج مكتمل`;
+    }
+
+    setInterval(() => {
+      seconds++;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      const el = document.getElementById("quizTimer");
+      if (el) el.textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+
+    document.getElementById("clearDataBtn").onclick = () => {
+      if (confirm("سيتم مسح جميع البيانات والتقدم، هل أنت متأكد؟")) {
+        localStorage.removeItem("tech1_state");
+        location.reload();
+      }
+    };
+
+    // PWA Manifest & Downloads
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="88" font-weight="bold" fill="#fff">ت1</text></svg>`;
+    const iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
+    const manifestObj = {
+      name: "المؤطر الذكي - تقني من الدرجة الأولى",
+      short_name: "تقني الدرجة 1",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#f8fafc",
+      theme_color: "#0f766e",
+      dir: "rtl",
+      lang: "ar",
+      icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: "application/json" });
+    document.getElementById("dynamic-manifest").setAttribute("href", URL.createObjectURL(manifestBlob));
+
+    function downloadText(filename, text, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type }));
+      a.download = filename;
+      a.click();
+    }
+    document.getElementById("dlManifestBtn").onclick = () => downloadText("manifest.json", JSON.stringify(manifestObj, null, 2), "application/json");
+    document.getElementById("dlSwBtn").onclick = () => downloadText("sw.js", `const CACHE='tech1-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`, "application/javascript");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBanner").classList.remove("hidden");
+    });
+    document.getElementById("installBtn").onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBanner").classList.add("hidden");
+    };
+
+    applyTheme();
+    renderPlan();
+    renderCategories();
+    renderQuestion();
+    renderFlashcards();
+    updateStats();
+  </script>
+</body>
+</html>
