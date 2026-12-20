@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="تقني الدرجة الأولى" />
-  <title>المؤطر الذكي - مباراة تقني من الدرجة الأولى 2027</title>
+  <meta name="apple-mobile-web-app-title" content="الكفاءة المهنية" />
+  <title>الكفاءة المهنية - تقني من الدرجة الأولى 2027</title>
   <link id="dynamic-manifest" rel="manifest" />
   <style>
     :root {
@@ -48,7 +48,7 @@
       display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    header h1 { font-size: 1.15rem; font-weight: 700; }
+    header h1 { font-size: 1.2rem; font-weight: 800; }
     header p { font-size: 0.78rem; opacity: 0.9; }
     .icon-btn {
       background: rgba(255,255,255,0.18); border: none; color: #fff;
@@ -73,7 +73,7 @@
     .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.35s ease; }
     .btn {
       background: var(--primary); color: #fff; border: none; border-radius: 10px;
-      padding: 10px 16px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      padding: 10px 16px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: background 0.2s;
     }
@@ -83,13 +83,6 @@
     }
     .btn-outline:hover { background: var(--primary-light); }
     .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
-    .btn-block { width: 100%; }
-    .install-banner {
-      background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff;
-      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .install-banner p { font-size: 0.84rem; opacity: 0.95; }
     .badge {
       display: inline-block; padding: 3px 10px; border-radius: 99px;
       font-size: 0.74rem; font-weight: 600; background: var(--primary-light); color: var(--primary);
@@ -120,26 +113,31 @@
       background: var(--primary-light); color: var(--text); border-right: 4px solid var(--primary);
       display: none;
     }
-    .flashcard {
+    .flashcard, .news-card {
       border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px;
       background: var(--bg);
     }
-    .flashcard h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 4px; }
-    .flashcard p { font-size: 0.88rem; }
+    .flashcard h3, .news-card h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 4px; }
+    .flashcard p, .news-card p { font-size: 0.88rem; }
+    .cat-bar-row { margin-bottom: 12px; }
+    .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .status-pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .status-good { background: var(--success-bg); color: var(--success); }
+    .status-mid { background: var(--warning-bg); color: var(--warning); }
+    .status-bad { background: var(--danger-bg); color: var(--danger); }
     .nav-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
       border-top: 1px solid var(--border); display: flex; justify-content: space-around;
       padding: 8px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 0.72rem;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+      background: none; border: none; color: var(--muted); font-size: 0.7rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px;
     }
-    .nav-item .ico { font-size: 1.2rem; }
+    .nav-item .ico { font-size: 1.15rem; }
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-    .hidden { display: none !important; }
     .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .chip {
       padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
@@ -147,30 +145,28 @@
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .sync-status { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .level-box {
+      background: linear-gradient(135deg, var(--primary-light), var(--bg));
+      border: 1.5px solid var(--primary); border-radius: 12px; padding: 14px; margin-top: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>المؤطر الذكي — تقني من الدرجة الأولى</h1>
-      <p>برنامج التحضير الشامل (QCM) • نهاية 2027</p>
+      <h1>الكفاءة المهنية</h1>
+      <p>التحضير الذكي • تقني من الدرجة الأولى 2027</p>
     </div>
     <button class="icon-btn" id="themeToggle" title="تبديل الوضع الليلي">🌙</button>
   </header>
 
   <main>
-    <div id="installBanner" class="install-banner hidden">
-      <div>
-        <strong>📲 ثبّت التطبيق على هاتفك</strong>
-        <p>للوصول السريع والعمل بدون أنترنت كأي تطبيق.</p>
-      </div>
-      <button class="btn btn-sm" style="background:#fff;color:#0f766e;" id="installBtn">تثبيت الآن</button>
-    </div>
-
-    <!-- DASHBOARD -->
+    <!-- DASHBOARD & PROGRESS EVALUATION -->
     <section id="tab-home" class="tab-view active">
       <div class="card">
-        <h2>📊 لوحة التقدم العام</h2>
+        <h2>📊 تقييم مستوى التقدم العام</h2>
         <div class="progress-wrap"><div class="progress-bar" id="overallProgressBar"></div></div>
         <p style="font-size:0.84rem;color:var(--muted);" id="overallProgressText">0% من البرنامج مكتمل</p>
         <div class="stats-grid">
@@ -178,24 +174,38 @@
           <div class="stat-box"><div class="num" id="statAnswered">0</div><div class="lbl">أسئلة مُجاب عنها</div></div>
           <div class="stat-box"><div class="num" id="statTasks">0/12</div><div class="lbl">محاور منجزة</div></div>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>🎯 ابدأ التدريب السريع</h2>
-        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
-          تدرب على 25 سؤالاً متعدد الاختيارات تحاكي امتحانات الكفاءة المهنية الأخيرة بوزارة الداخلية، مع تصحيح فوري وشرح قانوني.
-        </p>
-        <div class="row-actions">
-          <button class="btn" onclick="switchTab('quiz')">بدء اختبار QCM</button>
-          <button class="btn btn-outline" onclick="switchTab('plan')">استعراض البرنامج</button>
+        <div class="level-box">
+          <div>
+            <div style="font-size:0.78rem;color:var(--muted);">تقييم جاهزيتك الحالية:</div>
+            <div style="font-size:1.05rem;font-weight:800;color:var(--primary);" id="levelTitle">مبتدئ</div>
+          </div>
+          <div style="font-size:1.8rem;" id="levelEmoji">🌱</div>
         </div>
       </div>
 
       <div class="card">
-        <h2>💡 نصيحة اليوم للمراجعة</h2>
-        <p style="font-size:0.9rem;">
-          في امتحانات السلم 11 الأخيرة، ركّز على التمييز الدقيق بين اختصاصات <strong>اللامركزية الترابية</strong> (القوانين التنظيمية 111.14، 112.14، 113.14) و<strong>عدم التركيز الإداري</strong> (الميثاق الوطني لللاتمركز 2.17.618)، بالإضافة إلى مستجدات <strong>مرسوم الصفقات العمومية 2.22.431</strong>.
-        </p>
+        <h2>📈 تحليل الأداء حسب المحاور</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">يعرض لك هذا القسم نقاط قوتك والمحاور التي تحتاج إلى تركيز أكبر.</p>
+        <div id="categoryAnalytics"></div>
+      </div>
+
+      <div class="card">
+        <h2>🌐 التحديث عبر الإنترنت</h2>
+        <p style="font-size:0.88rem;color:var(--muted);">يتصل التطبيق بملف <code>updates.json</code> في مستودعك لجلب المستجدات والأسئلة الجديدة تلقائياً دون الحاجة لإعادة التثبيت.</p>
+        <div class="row-actions">
+          <button class="btn btn-sm" id="syncBtn">🔄 تحديث المحتوى الآن</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('quiz')">❓ بدء اختبار QCM</button>
+        </div>
+        <div class="sync-status" id="syncStatus">آخر حالة: يعمل بالبيانات المحلية المدمجة.</div>
+      </div>
+    </section>
+
+    <!-- NEWS & UPDATES -->
+    <section id="tab-news" class="tab-view">
+      <div class="card">
+        <h2>📰 آخر المستجدات والإعلانات</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">كل ما يهم مباراة تقني من الدرجة الأولى من قوانين ومراسيم وملاحظات مفيدة.</p>
+        <div id="newsList"></div>
       </div>
     </section>
 
@@ -213,7 +223,7 @@
       <div class="card">
         <div class="filter-row" id="categoryFilters"></div>
         <div class="quiz-meta">
-          <span id="qCounter">سؤال 1 من 25</span>
+          <span id="qCounter">سؤال 1</span>
           <span class="timer" id="quizTimer">⏱ 00:00</span>
         </div>
         <div class="question-text" id="questionText">...</div>
@@ -227,44 +237,38 @@
       </div>
     </section>
 
-    <!-- SUMMARY -->
-    <section id="tab-summary" class="tab-view">
-      <div class="card">
-        <h2>📚 بطاقات المراجعة السريعة</h2>
-        <div id="flashcardsList"></div>
-      </div>
-    </section>
-
     <!-- SETTINGS -->
     <section id="tab-settings" class="tab-view">
       <div class="card">
-        <h2>📲 ملفات الاستضافة وتثبيت PWA</h2>
+        <h2>📲 ملفات الاستضافة والتحديث التلقائي</h2>
         <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
-          لتفعيل التثبيت المباشر والعمل الكامل بدون أنترنت، ارفع ملف <code>index.html</code> بجانب الملفين التاليين على GitHub Pages:
+          ارفع هذه الملفات إلى مستودعك <code>morocconist/11prep</code> على GitHub. كلما أردت إضافة مستجدات أو أسئلة جديدة، يكفي تعديل ملف <strong><code>updates.json</code></strong> في GitHub!
         </p>
         <div class="row-actions">
           <button class="btn btn-sm" id="dlManifestBtn">تحميل manifest.json</button>
           <button class="btn btn-outline btn-sm" id="dlSwBtn">تحميل sw.js</button>
+          <button class="btn btn-outline btn-sm" id="dlUpdatesBtn">تحميل updates.json</button>
         </div>
       </div>
       <div class="card">
         <h2>🗑️ إدارة البيانات</h2>
-        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">يمكنك مسح سجل الإجابات والتقدم والبدء من جديد.</p>
         <button class="btn btn-sm" style="background:var(--danger);" id="clearDataBtn">مسح كل التقدم</button>
       </div>
     </section>
   </main>
 
   <nav class="nav-bar">
-    <button class="nav-item active" data-tab="home"><span class="ico">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item active" data-tab="home"><span class="ico">📊</span><span>التقييم</span></button>
+    <button class="nav-item" data-tab="news"><span class="ico">📰</span><span>المستجدات</span></button>
     <button class="nav-item" data-tab="plan"><span class="ico">📅</span><span>البرنامج</span></button>
     <button class="nav-item" data-tab="quiz"><span class="ico">❓</span><span>QCM</span></button>
-    <button class="nav-item" data-tab="summary"><span class="ico">📚</span><span>ملخصات</span></button>
     <button class="nav-item" data-tab="settings"><span class="ico">⚙️</span><span>الإعدادات</span></button>
   </nav>
 
   <script>
-    const PLAN_ITEMS = [
+    const UPDATES_URL = "https://raw.githubusercontent.com/morocconist/11prep/main/updates.json";
+
+    const DEFAULT_PLAN = [
       { id: 1, phase: "المرحلة 1 (يناير - مارس)", title: "الدستور المغربي 2011 (الحقوق، الجماعات الترابية، الحكامة)" },
       { id: 2, phase: "المرحلة 1 (يناير - مارس)", title: "الميثاق الوطني لللاتمركز الإداري (مرسوم 2.17.618)" },
       { id: 3, phase: "المرحلة 1 (يناير - مارس)", title: "القوانين التنظيمية: الجهات 111.14، العمالات 112.14، الجماعات 113.14" },
@@ -279,7 +283,13 @@
       { id: 12, phase: "المرحلة 4 (أكتوبر - دجنبر)", title: "الاستعداد للاختبار الشفوي وتقديم المسار المهني" }
     ];
 
-    const QUESTIONS = [
+    const DEFAULT_NEWS = [
+      { date: "دجنبر 2026", title: "انطلاق برنامج التحضير الذكي 2027", text: "أصبح التطبيق يدعم الآن التحديث المباشر عبر الإنترنت لجلب الأسئلة والمستجدات القانونية أولاً بأول." },
+      { date: "تذكير مهم", title: "الصفقات العمومية 2.22.431", text: "ركز على نسبة 30% المخصصة للمقاولات الصغيرة جداً والصغرى والمتوسطة، ومبدأ الأفضلية الوطنية." },
+      { date: "تذكير مهم", title: "القانون 55.19 لتبسيط المساطر", text: "الأجل الأقصى لمعالجة طلبات المرتفقين هو 60 يوماً، مع مبدأ اعتبار سكوت الإدارة بمثابة موافقة." }
+    ];
+
+    const DEFAULT_QUESTIONS = [
       { cat: "الصفقات", q: "في أي سنة دخل المرسوم الجديد للصفقات العمومية رقم 2.22.431 حيز التنفيذ؟", opts: ["فاتح يناير 2023", "فاتح شتنبر 2023", "فاتح يناير 2024", "8 مارس 2023"], ans: 1, exp: "دخل المرسوم رقم 2.22.431 حيز التنفيذ ابتداءً من فاتح شتنبر 2023." },
       { cat: "التنظيم الترابي", q: "ما هو القانون التنظيمي المتعلق بالعمالات والأقاليم؟", opts: ["111.14", "112.14", "113.14", "114.14"], ans: 1, exp: "111.14 يخص الجهات، 112.14 يخص العمالات والأقاليم، و113.14 يخص الجماعات." },
       { cat: "المساطر", q: "وفق القانون 55.19، ما هو الأجل الأقصى لمعالجة طلبات المرتفقين (ما لم ينص نص خاص على خلاف ذلك)؟", opts: ["30 يوماً", "45 يوماً", "60 يوماً", "15 يوماً"], ans: 2, exp: "حدد القانون 55.19 الأجل الأقصى في 60 يوماً كقاعدة عامة." },
@@ -307,24 +317,18 @@
       { cat: "الدستور", q: "من يتولى رئاسة المجلس الأعلى للسلطة القضائية؟", opts: ["رئيس الحكومة", "الملك", "وزير العدل", "الوكيل العام للملك"], ans: 1, exp: "يرأس الملك المجلس الأعلى للسلطة القضائية." }
     ];
 
-    const FLASHCARDS = [
-      { title: "القوانين التنظيمية للجماعات الترابية", text: "111.14: الجهات | 112.14: العمالات والأقاليم | 113.14: الجماعات." },
-      { title: "مستجدات الصفقات العمومية 2.22.431", text: "دخول حيز التنفيذ: فاتح شتنبر 2023 • تخصيص 30% للمقاولات الصغرى والمتوسطة • اعتماد الأفضلية الوطنية." },
-      { title: "القانون 55.19 لتبسيط المساطر", text: "أجل أقصى 60 يوماً للمعالجة • منع مطالبة المرتفق بأكثر من نسخة • مبدأ السكوت بمثابة موافقة." },
-      { title: "الميثاق الوطني لللاتمركز الإداري 2.17.618", text: "يرتكز على الجهة كفضاء ترابي لتنزيل السياسات العمومية برئاسة والي الجهة للجنة الجهوية للتنسيق." },
-      { title: "القانون 36.21 للحالة المدنية", text: "إحداث المنظومة الرقمية الوطنية، السجل الوطني للحالة المدنية، والمعرّف الرقمي المدني والاجتماعي." }
-    ];
-
-    const state = JSON.parse(localStorage.getItem("tech1_state") || JSON.stringify({
+    let QUESTIONS = JSON.parse(localStorage.getItem("kafaa_questions")) || [...DEFAULT_QUESTIONS];
+    let NEWS = JSON.parse(localStorage.getItem("kafaa_news")) || [...DEFAULT_NEWS];
+    let state = JSON.parse(localStorage.getItem("kafaa_state") || JSON.stringify({
       doneTasks: [], answers: {}, theme: "light"
     }));
+
     let currentCat = "الكل";
     let filteredQuestions = [...QUESTIONS];
     let currentIndex = 0;
     let seconds = 0;
-    let deferredPrompt = null;
 
-    function saveState() { localStorage.setItem("tech1_state", JSON.stringify(state)); }
+    function saveState() { localStorage.setItem("kafaa_state", JSON.stringify(state)); }
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -346,10 +350,21 @@
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
+    function renderNews() {
+      const box = document.getElementById("newsList");
+      box.innerHTML = NEWS.map(n => `
+        <div class="news-card">
+          <span class="badge">${n.date}</span>
+          <h3 style="margin-top:6px;">${n.title}</h3>
+          <p>${n.text}</p>
+        </div>
+      `).join("");
+    }
+
     function renderPlan() {
       const box = document.getElementById("planList");
       box.innerHTML = "";
-      PLAN_ITEMS.forEach(item => {
+      DEFAULT_PLAN.forEach(item => {
         const isDone = state.doneTasks.includes(item.id);
         const div = document.createElement("div");
         div.className = "phase-item" + (isDone ? " done" : "");
@@ -431,26 +446,80 @@
       }
     };
 
-    function renderFlashcards() {
-      const box = document.getElementById("flashcardsList");
-      box.innerHTML = FLASHCARDS.map(c => `<div class="flashcard"><h3>${c.title}</h3><p>${c.text}</p></div>`).join("");
-    }
-
     function updateStats() {
-      const totalTasks = PLAN_ITEMS.length;
+      const totalTasks = DEFAULT_PLAN.length;
       const doneCount = state.doneTasks.length;
-      const answeredKeys = Object.keys(state.answers);
+      const answeredKeys = Object.keys(state.answers).filter(k => QUESTIONS[k]);
       const answeredCount = answeredKeys.length;
       const correctCount = answeredKeys.filter(k => state.answers[k] === QUESTIONS[k].ans).length;
       const scorePct = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
-      const overallPct = Math.round(((doneCount / totalTasks) * 0.5 + (answeredCount / QUESTIONS.length) * 0.5) * 100);
+      const overallPct = Math.round(((doneCount / totalTasks) * 0.4 + (answeredCount / QUESTIONS.length) * 0.6) * 100);
 
       document.getElementById("statScore").textContent = scorePct + "%";
       document.getElementById("statAnswered").textContent = `${answeredCount}/${QUESTIONS.length}`;
       document.getElementById("statTasks").textContent = `${doneCount}/${totalTasks}`;
       document.getElementById("overallProgressBar").style.width = overallPct + "%";
       document.getElementById("overallProgressText").textContent = `${overallPct}% من البرنامج مكتمل`;
+
+      let levelTitle = "مبتدئ", levelEmoji = "🌱";
+      if (overallPct >= 80 && scorePct >= 80) { levelTitle = "متمكن وجاهز للمباراة"; levelEmoji = "🏆"; }
+      else if (overallPct >= 50 || scorePct >= 65) { levelTitle = "متقدم — استمر!"; levelEmoji = "🚀"; }
+      else if (overallPct >= 20) { levelTitle = "متوسط — واصل التدريب"; levelEmoji = "📘"; }
+      document.getElementById("levelTitle").textContent = levelTitle;
+      document.getElementById("levelEmoji").textContent = levelEmoji;
+
+      // Category Analytics
+      const cats = [...new Set(QUESTIONS.map(q => q.cat))];
+      const analyticsDiv = document.getElementById("categoryAnalytics");
+      analyticsDiv.innerHTML = cats.map(cat => {
+        const idxs = QUESTIONS.map((q, i) => q.cat === cat ? i : -1).filter(i => i !== -1);
+        const ansIdxs = idxs.filter(i => state.answers[i] !== undefined);
+        const okIdxs = ansIdxs.filter(i => state.answers[i] === QUESTIONS[i].ans);
+        const pct = ansIdxs.length ? Math.round((okIdxs.length / ansIdxs.length) * 100) : 0;
+        let cls = "status-bad", lbl = "يحتاج مراجعة";
+        if (!ansIdxs.length) { cls = "status-mid"; lbl = "لم يبدأ"; }
+        else if (pct >= 75) { cls = "status-good"; lbl = "ممتاز"; }
+        else if (pct >= 50) { cls = "status-mid"; lbl = "متوسط"; }
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-head">
+              <span>${cat} (${okIdxs.length}/${ansIdxs.length})</span>
+              <span class="status-pill ${cls}">${lbl} ${ansIdxs.length ? pct + "%" : ""}</span>
+            </div>
+            <div class="progress-wrap" style="height:7px;margin:4px 0 0;">
+              <div class="progress-bar" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
+
+    async function syncUpdates(manual = false) {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "جاري الاتصال بالإنترنت للتحقق من المستجدات...";
+      try {
+        const res = await fetch(UPDATES_URL + "?t=" + Date.now());
+        if (!res.ok) throw new Error("not found");
+        const data = await res.json();
+        if (Array.isArray(data.news) && data.news.length) {
+          NEWS = data.news;
+          localStorage.setItem("kafaa_news", JSON.stringify(NEWS));
+        }
+        if (Array.isArray(data.questions) && data.questions.length) {
+          QUESTIONS = data.questions;
+          localStorage.setItem("kafaa_questions", JSON.stringify(QUESTIONS));
+          filteredQuestions = currentCat === "الكل" ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === currentCat);
+        }
+        renderNews(); renderCategories(); renderQuestion(); updateStats();
+        const now = new Date().toLocaleTimeString("ar-MA", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `✅ تم التحديث بنجاح عبر الإنترنت (${now})`;
+      } catch (e) {
+        statusEl.textContent = manual
+          ? "⚠️ لم يُعثر على updates.json في المستودع بعد. ارفعه من الإعدادات."
+          : "آخر حالة: يعمل بالنسخة المحفوظة محلياً.";
+      }
+    }
+    document.getElementById("syncBtn").onclick = () => syncUpdates(true);
 
     setInterval(() => {
       seconds++;
@@ -462,17 +531,16 @@
 
     document.getElementById("clearDataBtn").onclick = () => {
       if (confirm("سيتم مسح جميع البيانات والتقدم، هل أنت متأكد؟")) {
-        localStorage.removeItem("tech1_state");
+        localStorage.removeItem("kafaa_state");
         location.reload();
       }
     };
 
-    // PWA Manifest & Downloads
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="88" font-weight="bold" fill="#fff">ت1</text></svg>`;
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="bold" fill="#fff">كفاءة</text></svg>`;
     const iconUrl = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgIcon)));
     const manifestObj = {
-      name: "المؤطر الذكي - تقني من الدرجة الأولى",
-      short_name: "تقني الدرجة 1",
+      name: "الكفاءة المهنية",
+      short_name: "الكفاءة المهنية",
       start_url: "./index.html",
       display: "standalone",
       background_color: "#f8fafc",
@@ -491,27 +559,16 @@
       a.click();
     }
     document.getElementById("dlManifestBtn").onclick = () => downloadText("manifest.json", JSON.stringify(manifestObj, null, 2), "application/json");
-    document.getElementById("dlSwBtn").onclick = () => downloadText("sw.js", `const CACHE='tech1-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`, "application/javascript");
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById("installBanner").classList.remove("hidden");
-    });
-    document.getElementById("installBtn").onclick = async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById("installBanner").classList.add("hidden");
-    };
+    document.getElementById("dlSwBtn").onclick = () => downloadText("sw.js", `const CACHE='kafaa-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html']))));self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));`, "application/javascript");
+    document.getElementById("dlUpdatesBtn").onclick = () => downloadText("updates.json", JSON.stringify({ news: DEFAULT_NEWS, questions: DEFAULT_QUESTIONS }, null, 2), "application/json");
 
     applyTheme();
+    renderNews();
     renderPlan();
     renderCategories();
     renderQuestion();
-    renderFlashcards();
     updateStats();
+    if (navigator.onLine) syncUpdates(false);
   </script>
 </body>
 </html>
